@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Innovators Club: a community of technology enthusiasts who learn, share and build together.">
+    <title>Tech Innovators Club</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1a2e'/%3E%3Cpath d='M20 22l-10 10 10 10M44 22l10 10-10 10M36 16l-8 32' stroke='%23e94560' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-light: #16213e;
+            --accent-blue: #0f3460;
+            --accent-pink: #e94560;
+            --accent-grey: #a6b1e1;
+            --text-light: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            background-attachment: fixed;
+        }
+
+        a { color: var(--accent-grey); }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--accent-pink);
+            outline-offset: 3px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-light);
+            border-bottom: 1px solid rgba(166, 177, 225, 0.25);
+        }
+
+        .navbar-title { font-size: 1.5rem; font-weight: 700; color: var(--accent-pink); }
+
+        nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a:hover { background: var(--accent-pink); color: var(--primary-dark); }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 48px 0; }
+        h2 { font-size: 1.8rem; margin: 0 0 12px; }
+
+        .hero { text-align: center; padding: 80px 0 56px; }
+        .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); color: var(--accent-pink); margin: 0 0 12px; }
+        .hero p { font-size: 1.2rem; color: var(--accent-grey); margin: 0 auto; max-width: 36rem; }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(166, 177, 225, 0.2);
+            padding: 22px;
+            border-radius: 10px;
+            transition: transform 0.25s;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card h3 { margin: 0 0 8px; }
+        .card p { margin: 0; color: #dfe3f7; }
+
+        /* Replaces the missing event and team photos */
+        .art {
+            display: grid;
+            place-items: center;
+            height: 120px;
+            margin-top: 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-dark));
+            color: var(--accent-pink);
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 72px;
+            height: 72px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: var(--accent-pink);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary-light);
+            border-top: 1px solid rgba(166, 177, 225, 0.25);
+        }
+
+        /* Scroll reveal: sections stay visible unless JavaScript is running */
+        .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.6s; }
+        .js .reveal.fade-in { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .card, .js .reveal { transition: none; }
+            .js .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar-title">Tech Innovators Club</div>
+        <nav aria-label="Main">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#events">Events</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <h1>Tech Innovators Club</h1>
+            <p>Inspiring the future of technology and innovation.</p>
+        </section>
+
+        <section id="about" class="reveal">
+            <h2>About us</h2>
+            <p>We are a community of technology enthusiasts dedicated to learning, sharing, and innovating.</p>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>Our mission</h3>
+                    <p>To empower individuals through technology and collaboration.</p>
+                </div>
+                <div class="card">
+                    <h3>Our values</h3>
+                    <p>Innovation, teamwork, and a passion for learning.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="reveal">
+            <h2>Upcoming events</h2>
+            <div class="content-grid">
+                <div class="card">
+                    <h3>AI workshop</h3>
+                    <p>Explore the fundamentals of AI and machine learning.</p>
+                    <div class="art" role="img" aria-label="AI workshop">AI</div>
+                </div>
+                <div class="card">
+                    <h3>Code-a-thon</h3>
+                    <p>Test your skills in a competitive coding marathon.</p>
+                    <div class="art" role="img" aria-label="Code-a-thon">&lt;/&gt;</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" class="reveal">
+            <h2>Meet the team</h2>
+            <!-- Add each member's real name as an <h3> above the role line. -->
+            <div class="content-grid">
+                <div class="card">
+                    <div class="avatar" aria-hidden="true">P</div>
+                    <p>President</p>
+                </div>
+                <div class="card">
+                    <div class="avatar" aria-hidden="true">VP</div>
+                    <p>Vice President</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="reveal">
+            <h2>Contact us</h2>
+            <p>Email us at <a href="mailto:info@demoemail.com">info@demoemail.com</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tech Innovators Club. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.documentElement.classList.add('js');
+
+        // Fade sections in as they scroll into view
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
